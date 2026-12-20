@@ -3,7 +3,7 @@
 Formulario web para entrevistas presenciales (tablet/celular), con funcionamiento sin conexión y sincronización a Supabase.
 Réplica de la encuesta CX Bancos 2026 (`mateoonpractice/encuesta-bancos-esa-1226`, ver `docs/GUIA-REPLICAR.md` de ese repo).
 
-- Formulario: https://mateoonpractice.github.io/encuesta-nps-hon-2026/encuesta-nps-hon-2026/ (`?prueba=1` = modo prueba)
+- Formulario: https://npshon.gravitydatalabs.com/encuesta-nps-hon-2026/ (`?prueba=1` = modo prueba)
 - Descarga de la base en Excel (con clave): `.../encuesta-nps-hon-2026/descargar.html`
 
 ## Estructura
