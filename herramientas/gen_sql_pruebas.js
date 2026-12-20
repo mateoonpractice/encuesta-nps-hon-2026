@@ -17,8 +17,12 @@ const q = (s) => "'" + JSON.stringify(s).replace(/'/g, "''") + "'::jsonb";
 const id = () => require("crypto").randomUUID();
 const env = (r, estado, extra = {}) => ({ id: id(), version: cuest.version, estado, es_prueba: true, inicio: "2026-12-20T16:00:00Z", fin: "2026-12-20T16:20:00Z", respuestas: r, ...extra });
 const out = [];
-const ok = (nombre, e, esperado) => out.push(`select '${nombre}' caso, public.nps_guardar_entrevista(${q(e)}) = '${esperado}' as ok;`);
-const malo = (nombre, e, error) => out.push(`do $$ begin perform public.nps_guardar_entrevista(${q(e)}); raise exception 'NO FALLÓ: ${nombre}'; exception when others then if sqlerrm not like '${error}%' then raise exception '${nombre}: esperaba ${error}, dio %', sqlerrm; end if; end $$; select '${nombre}' caso, true as ok;`);
+// Con --bloque: un solo script que falla con excepción si algún caso no da lo esperado (para correrlo en Supabase vía http_get).
+const BLOQUE = process.argv.includes("--bloque");
+const ok = (nombre, e, esperado) => out.push(BLOQUE
+  ? `do $$ declare v text; begin v := public.nps_guardar_entrevista(${q(e)}); if v <> '${esperado}' then raise exception 'FALLA ${nombre}: dio %', v; end if; end $$;`
+  : `select '${nombre}' caso, public.nps_guardar_entrevista(${q(e)}) = '${esperado}' as ok;`);
+const malo = (nombre, e, error) => out.push(`do $$ begin perform public.nps_guardar_entrevista(${q(e)}); raise exception 'NO FALLÓ: ${nombre}'; exception when others then if sqlerrm not like '${error}%' then raise exception '${nombre}: esperaba ${error}, dio %', sqlerrm; end if; end $$; ` + (BLOQUE ? "" : ` select '${nombre}' caso, true as ok;`));
 const R = {};
 for (const [k, p] of Object.entries(perfiles)) {
   const a = autollenar(cuest, p.r); R[k] = a.r;
