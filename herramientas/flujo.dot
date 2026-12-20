@@ -1,0 +1,32 @@
+digraph G {
+ rankdir=TB; nodesep=0.35; ranksep=0.35; fontname="Helvetica";
+ node [shape=box, style="rounded,filled", fillcolor="#EAF1FB", color="#1F4E78", fontname="Helvetica", fontsize=11];
+ edge [fontname="Helvetica", fontsize=9, color="#555555"];
+ fin [label="P47 Municipio → P48 Encuestador\n(siempre, también en rechazos y filtradas)", fillcolor="#FFF2CC"];
+ rech [label="Rechazo", shape=octagon, fillcolor="#F8CBAD"]; filt [label="Filtrada", shape=octagon, fillcolor="#F8CBAD"];
+ A [label="ACEPTA"]; P1 [label="P1 Profesión"]; P2 [label="P2 ¿Posee productos?"]; P3 [label="P3 Bancos con productos (RM, rotar)"];
+ P4 [label="P4 Banco principal\n(solo los de P3)"]; P5 [label="P5 Por qué es su principal (mín. 3)\nI1_1–I1_9 Asociación de atributos\nI2 Dos palabras"];
+ P6 [label="P6 NPS banco principal (1–10)\n→ P6_1 (1–6) / P6_2 (7–8) / P6_3 (9–10)"];
+ P7 [label="P7 Satisfacción · P8_1–P8_6 Atributos\nP9 Facilidad"]; P91 [label="P9.1 Problemas"]; P10 [label="P10 Probabilidad de continuar"];
+ P11 [label="P11 Por qué · P12 A qué banco · P13 Por qué"];
+ P14 [label="P14 Productos con su banco (RM)"]; P15 [label="P15–P18 NPS por producto marcado\n+ seguimiento por nota"];
+ P19 [label="P19 Canales usados (RM)"]; P20 [label="P20 Red social"]; P21 [label="P21_1–P21_5 Satisfacción por canal marcado"];
+ P22 [label="P22–P31 Razones por canal\n(1–3: a mejorar · 4–5: positivas)"];
+ M [label="¿P4 = Banco Cuscatlán?", shape=diamond, fillcolor="#FFFFFF"];
+ P32 [label="P32 Banco secundario\n(P3 sin el principal + Ninguno)"]; P33 [label="P33 NPS banco secundario\n+ seguimiento"];
+ Q3 [label="¿Cuscatlán en P3?", shape=diamond, fillcolor="#FFFFFF"]; P34 [label="P34 ¿Conoce Cuscatlán?"];
+ P35 [label="P35 Dos palabras Cuscatlán"]; P36 [label="P36 ¿Posee productos con Cuscatlán?"]; P37 [label="P37 ¿Lo consideraría?"]; P38 [label="P38 Por qué no"];
+ P39 [label="P39 Qué tendría que hacer para ser su principal"];
+ P40 [label="P40 Consumo de medios"]; D [label="P41–P45 Demográficos\nP46 Datos de contacto (opcionales)"];
+ A -> rech [label="No"]; A -> P1 [label="Sí"];
+ P1 -> filt [label="1-2"]; P1 -> P2 [label="Ninguna"]; P2 -> filt [label="No"]; P2 -> P3 [label="Sí"];
+ P3 -> filt [label="Ninguno"]; P3 -> P4; P4 -> filt [label="8–15 u Otro"]; P4 -> P5 [label="1–7"];
+ P5 -> P6 -> P7; P7 -> P91 [label="P9 1–3"]; P7 -> P10 [label="P9 4–5"]; P91 -> P10; P10 -> P11 [label="1–3"]; P10 -> P14 [label="4–5"]; P11 -> P14;
+ P14 -> P15 -> P19; P19 -> P20 [label="Redes"]; P19 -> P21; P20 -> P21; P21 -> P22 -> M; P19 -> M [label="Ninguno"];
+ M -> P40 [label="Sí"]; M -> P32 [label="No"];
+ P32 -> P33 [label="un banco"]; P32 -> Q3 [label="Ninguno / Otro"]; P33 -> Q3;
+ Q3 -> P35 [label="Sí"]; Q3 -> P34 [label="No"]; P34 -> P40 [label="No"]; P34 -> P35 [label="Sí"];
+ P35 -> P36 [label="si vino de P34"]; P35 -> P39 [label="si estaba en P3"];
+ P36 -> P39 [label="Sí"]; P36 -> P37 [label="No"]; P37 -> P39 [label="Sí"]; P37 -> P38 [label="No"]; P38 -> P39; P39 -> P40;
+ P40 -> D -> fin; rech -> fin [style=dashed]; filt -> fin [style=dashed];
+}

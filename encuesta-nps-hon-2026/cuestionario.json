@@ -1,0 +1,3910 @@
+{
+ "estudio": "NPS Competitivo Banco Cuscatlán Honduras 2026",
+ "version": "2026-12-20.2",
+ "zona_horaria": "America/Tegucigalpa",
+ "cierre": "¡Muchas gracias por su tiempo y su opinión!",
+ "listas": {
+  "MUNICIPIOS": [
+   {
+    "codigo": "1",
+    "etiqueta": "Comayagua",
+    "region": "Centro occidental"
+   },
+   {
+    "codigo": "2",
+    "etiqueta": "Tegucigalpa",
+    "region": "Centro oriental"
+   },
+   {
+    "codigo": "3",
+    "etiqueta": "San Pedro Sula",
+    "region": "Noroccidental"
+   },
+   {
+    "codigo": "4",
+    "etiqueta": "La Ceiba",
+    "region": "Nororiental"
+   },
+   {
+    "codigo": "5",
+    "etiqueta": "Santa Rosa de Copán",
+    "region": "Occidental"
+   },
+   {
+    "codigo": "6",
+    "etiqueta": "Choluteca",
+    "region": "Región sur"
+   }
+  ]
+ },
+ "preguntas": [
+  {
+   "codigo": "ACEPTA",
+   "seccion": "Introducción",
+   "tipo": "unica",
+   "titulo": "¿La persona acepta la entrevista?",
+   "obligatoria": true,
+   "texto_previo": "Buenos días/tardes. Somos Marketing Plus, empresa de estudios de mercado. Estamos realizando un estudio sobre la experiencia bancaria, su opinión es muy importante para nosotros. Garantizamos total confidencialidad, no le solicitaremos datos sensibles como números de cuenta o contraseñas.\n\nCon su participación, estará contribuyendo a mejorar los servicios bancarios y la atención que usted y otros clientes reciben.",
+   "instruccion": "No se pregunta: marque si la persona acepta participar.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí acepta"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No acepta"
+    }
+   ],
+   "terminar_si": {
+    "p": "ACEPTA",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "estado_si_termina": "rechazo",
+   "orden": 1
+  },
+  {
+   "codigo": "P1",
+   "seccion": "Filtros",
+   "tipo": "unica",
+   "titulo": "¿Podría indicarme si usted trabaja en alguna de las siguientes profesiones o industrias?",
+   "obligatoria": true,
+   "instruccion": "Leer opciones. RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Investigación de mercado"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Bancos y/o financieras"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguna de las anteriores"
+    }
+   ],
+   "terminar_si": {
+    "p": "P1",
+    "op": "en",
+    "valores": [
+     "1",
+     "2"
+    ]
+   },
+   "estado_si_termina": "filtrada",
+   "orden": 2
+  },
+  {
+   "codigo": "P2",
+   "seccion": "Filtros",
+   "tipo": "unica",
+   "titulo": "¿Posee productos financieros/bancarios? (productos como cuenta de ahorro, tarjetas de débito y/o crédito, préstamos, depósitos a plazo, entre otros)",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No"
+    }
+   ],
+   "terminar_si": {
+    "p": "P2",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "estado_si_termina": "filtrada",
+   "orden": 3
+  },
+  {
+   "codigo": "P3",
+   "seccion": "Filtros",
+   "tipo": "multiple",
+   "titulo": "¿Con cuáles bancos posee productos financieros?",
+   "obligatoria": true,
+   "instruccion": "RM.",
+   "rotar": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Banco Promerica"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "LAFISE"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "FICENSA"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Azteca"
+    },
+    {
+     "codigo": "12",
+     "etiqueta": "BANRURAL"
+    },
+    {
+     "codigo": "13",
+     "etiqueta": "POPULAR"
+    },
+    {
+     "codigo": "14",
+     "etiqueta": "BANCA FE"
+    },
+    {
+     "codigo": "15",
+     "etiqueta": "Banco Honduras"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno",
+     "exclusiva": true
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "terminar_si": {
+    "p": "P3",
+    "op": "en",
+    "valores": [
+     "97"
+    ]
+   },
+   "estado_si_termina": "filtrada",
+   "orden": 4
+  },
+  {
+   "codigo": "P4",
+   "seccion": "Filtros",
+   "tipo": "unica",
+   "titulo": "¿Cuál es su banco principal?, es decir, con el que posee la mayoría de productos y realiza la mayoría de sus transacciones.",
+   "obligatoria": true,
+   "instruccion": "RU. Solo se muestran los bancos marcados en P3.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Banco Promerica"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "LAFISE"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "FICENSA"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Azteca"
+    },
+    {
+     "codigo": "12",
+     "etiqueta": "BANRURAL"
+    },
+    {
+     "codigo": "13",
+     "etiqueta": "POPULAR"
+    },
+    {
+     "codigo": "14",
+     "etiqueta": "BANCA FE"
+    },
+    {
+     "codigo": "15",
+     "etiqueta": "Banco Honduras"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro banco (el mencionado en P3)"
+    }
+   ],
+   "opciones_desde": {
+    "pregunta": "P3",
+    "modo": "marcadas"
+   },
+   "autocompletar_si_una": true,
+   "terminar_si": {
+    "p": "P4",
+    "op": "en",
+    "valores": [
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "98"
+    ]
+   },
+   "estado_si_termina": "filtrada",
+   "orden": 5
+  },
+  {
+   "codigo": "P5",
+   "seccion": "Filtros",
+   "tipo": "multiple",
+   "titulo": "¿Por qué {P4} es su banco principal?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "rotar": true,
+   "min_marcadas": 3,
+   "instruccion": "Encuestador: NO leer opciones. RM, seleccionar al menos 3.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Recomendación familiares / amigos"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Promociones / Beneficios"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Mejores tasas de interés"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Facilidad para adquirir productos"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Experiencia digital"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Buena atención"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Es donde cancelan mi salario"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Red de agencias"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Red de ATM's"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Seguridad / Confianza"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Mejores beneficios en productos"
+    },
+    {
+     "codigo": "12",
+     "etiqueta": "Es donde realizo la mayoría de mis transacciones"
+    },
+    {
+     "codigo": "13",
+     "etiqueta": "Horarios de operación"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 6
+  },
+  {
+   "codigo": "I1_1",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Mejor atención al cliente»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "texto_previo": "En general, pensando en las marcas de banco que conoce y de las siguientes frases que le voy a leer, me gustaría que me mencionara ¿cuál banco asocia a cada una de ellas?",
+   "orden": 7
+  },
+  {
+   "codigo": "I1_2",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Es el mejor banco del país»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 8
+  },
+  {
+   "codigo": "I1_3",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «El banco con la mejor APP móvil»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 9
+  },
+  {
+   "codigo": "I1_4",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Mejores beneficios en productos»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 10
+  },
+  {
+   "codigo": "I1_5",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Procesos más rápidos y simples»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 11
+  },
+  {
+   "codigo": "I1_6",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Tasas más competitivas»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 12
+  },
+  {
+   "codigo": "I1_7",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Mejor publicidad»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 13
+  },
+  {
+   "codigo": "I1_8",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Marca que amo»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 14
+  },
+  {
+   "codigo": "I1_9",
+   "seccion": "Asociación de atributos",
+   "tipo": "unica",
+   "titulo": "¿Cuál banco asocia con: «Marca en la que puedo confiar»?",
+   "obligatoria": true,
+   "rotar": true,
+   "instruccion": "RU. Puede responder Ninguno o No sé.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sé"
+    }
+   ],
+   "orden": 15
+  },
+  {
+   "codigo": "I2",
+   "seccion": "Asociación de atributos",
+   "tipo": "abierta",
+   "titulo": "Si tuviera que describir con 2 palabras (adjetivos calificativos) a {P4}, ¿cuáles serían?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "Respuesta espontánea.",
+   "casillas": 2,
+   "casillas_obligatorias": 2,
+   "orden": 16
+  },
+  {
+   "codigo": "P6",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con {P4}, ¿qué tan probable es que recomiende los productos y servicios a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 17
+  },
+  {
+   "codigo": "P6_1",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P6",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 18
+  },
+  {
+   "codigo": "P6_2",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que hacer {P4} para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P6",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P6",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 19
+  },
+  {
+   "codigo": "P6_3",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P6",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 20
+  },
+  {
+   "codigo": "P7",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "escala",
+   "titulo": "En una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con los productos y servicio brindado por {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU.",
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "orden": 21
+  },
+  {
+   "codigo": "P8_1",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Atención y amabilidad del personal» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 22
+  },
+  {
+   "codigo": "P8_2",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Promociones/descuentos en comercios» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 23
+  },
+  {
+   "codigo": "P8_3",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Experiencia digital (App y sitio web)» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 24
+  },
+  {
+   "codigo": "P8_4",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Rapidez en la atención» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 25
+  },
+  {
+   "codigo": "P8_5",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Asesoramiento en productos» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 26
+  },
+  {
+   "codigo": "P8_6",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy insatisfecho y 5 muy satisfecho, ¿cómo calificaría su nivel de satisfacción con «Facilidad para adquirir productos» de su banco principal {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU. Leer el atributo.",
+   "ocultar_codigos": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "1 · Muy insatisfecho"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "2"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "3"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "4"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "5 · Muy satisfecho"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No aplica",
+     "no_leer": true
+    }
+   ],
+   "orden": 27
+  },
+  {
+   "codigo": "P9",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "escala",
+   "titulo": "En una escala del 1 al 5, donde 1 es muy difícil y 5 muy fácil, ¿qué tan fácil es que {P4} resuelva sus consultas, gestiones y/o problemas?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU.",
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Muy difícil",
+    "etiqueta_max": "Muy fácil"
+   },
+   "orden": 28
+  },
+  {
+   "codigo": "P9_1",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Qué inconvenientes/problemas ha tenido con el banco que se le ha dificultado solventar?",
+   "obligatoria": true,
+   "instruccion": "Respuesta espontánea.",
+   "casillas": 1,
+   "casillas_obligatorias": 1,
+   "mostrar_si": {
+    "p": "P9",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "orden": 29
+  },
+  {
+   "codigo": "P10",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "escala",
+   "titulo": "¿Qué tan probable es que continúe siendo cliente de {P4}? En una escala del 1 al 5, donde 1 es muy improbable y 5 muy probable.",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "RU.",
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Muy improbable",
+    "etiqueta_max": "Muy probable"
+   },
+   "orden": 30
+  },
+  {
+   "codigo": "P11",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Por qué razón dio esa calificación?",
+   "obligatoria": true,
+   "instruccion": "Encuestador, insistir 1 vez más: ¿Algo más?",
+   "casillas": 2,
+   "casillas_obligatorias": 1,
+   "mostrar_si": {
+    "p": "P10",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "orden": 31
+  },
+  {
+   "codigo": "P12",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "unica",
+   "titulo": "¿A cuál banco se cambiaría?",
+   "obligatoria": true,
+   "instruccion": "RU. No se muestra su banco principal.",
+   "mostrar_si": {
+    "p": "P10",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Banco Promerica"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "LAFISE"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "FICENSA"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Azteca"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "ocultar_marcadas_en": {
+    "pregunta": "P4",
+    "excepto": []
+   },
+   "orden": 32
+  },
+  {
+   "codigo": "P13",
+   "seccion": "Customer Experience - Institucional",
+   "tipo": "abierta",
+   "titulo": "¿Por qué se pasaría a {P12}?",
+   "obligatoria": true,
+   "piping": {
+    "{P12}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras",
+     "98": "ese banco"
+    }
+   },
+   "casillas": 1,
+   "casillas_obligatorias": 1,
+   "mostrar_si": {
+    "p": "P10",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "orden": 33
+  },
+  {
+   "codigo": "P14",
+   "seccion": "NPS - Productos",
+   "tipo": "multiple",
+   "titulo": "De los productos que le leeré, ¿podría indicarme cuáles posee con {P4}?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "instruccion": "Leer opciones. RM.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Cuenta ahorro / corriente"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Tarjeta de crédito"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Crédito / préstamo"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Certificados de depósito / Depósito a plazos"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 34
+  },
+  {
+   "codigo": "P15",
+   "seccion": "NPS - Productos",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con la cuenta de ahorro/corriente de {P4}, ¿qué tan probable es que recomiende el producto a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "mostrar_si": {
+    "p": "P14",
+    "op": "en",
+    "valores": [
+     "1"
+    ]
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 35
+  },
+  {
+   "codigo": "P15_1",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría cuenta de ahorro/corriente de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P15",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 36
+  },
+  {
+   "codigo": "P15_2",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que mejorar {P4} de cuenta de ahorro/corriente para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P15",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P15",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 37
+  },
+  {
+   "codigo": "P15_3",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar cuenta de ahorro/corriente de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P15",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 38
+  },
+  {
+   "codigo": "P16",
+   "seccion": "NPS - Productos",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con la tarjeta de crédito de {P4}, ¿qué tan probable es que recomiende el producto a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "mostrar_si": {
+    "p": "P14",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 39
+  },
+  {
+   "codigo": "P16_1",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría tarjeta de crédito de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P16",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 40
+  },
+  {
+   "codigo": "P16_2",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que mejorar {P4} de tarjeta de crédito para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P16",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P16",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 41
+  },
+  {
+   "codigo": "P16_3",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar tarjeta de crédito de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P16",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 42
+  },
+  {
+   "codigo": "P17",
+   "seccion": "NPS - Productos",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con su crédito/préstamo de {P4}, ¿qué tan probable es que recomiende el producto a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "mostrar_si": {
+    "p": "P14",
+    "op": "en",
+    "valores": [
+     "3"
+    ]
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 43
+  },
+  {
+   "codigo": "P17_1",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría crédito/préstamo de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P17",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 44
+  },
+  {
+   "codigo": "P17_2",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que mejorar {P4} de crédito/préstamo para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P17",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P17",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 45
+  },
+  {
+   "codigo": "P17_3",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar crédito/préstamo de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P17",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 46
+  },
+  {
+   "codigo": "P18",
+   "seccion": "NPS - Productos",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con sus certificados de depósito / depósito a plazo de {P4}, ¿qué tan probable es que recomiende el producto a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "mostrar_si": {
+    "p": "P14",
+    "op": "en",
+    "valores": [
+     "4"
+    ]
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 47
+  },
+  {
+   "codigo": "P18_1",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría certificados de depósito / depósito a plazo de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P18",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 48
+  },
+  {
+   "codigo": "P18_2",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que mejorar {P4} de certificados de depósito / depósito a plazo para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P18",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P18",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 49
+  },
+  {
+   "codigo": "P18_3",
+   "seccion": "NPS - Productos",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar certificados de depósito / depósito a plazo de {P4}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P18",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 50
+  },
+  {
+   "codigo": "P19",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "En los últimos 3 meses, ¿ha hecho uso de alguno de los canales de atención que le leeré a continuación?",
+   "obligatoria": true,
+   "instruccion": "Leer opciones. RM.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Agencias"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Call Center"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "WhatsApp"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Redes sociales (FB Messenger, X, Instagram)"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Aplicación móvil bancaria (App móvil)"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno",
+     "exclusiva": true,
+     "no_leer": true
+    }
+   ],
+   "orden": 51
+  },
+  {
+   "codigo": "P20",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "unica",
+   "titulo": "¿A través de cuál red social fue su último contacto?",
+   "obligatoria": true,
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "4"
+    ]
+   },
+   "instruccion": "RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "FB Messenger"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "X (Twitter)"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Instagram"
+    }
+   ],
+   "orden": 52
+  },
+  {
+   "codigo": "P21_1",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "escala",
+   "titulo": "En función de su experiencia con los canales de atención de {P4}, en una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con su experiencia visitando las agencias?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "1"
+    ]
+   },
+   "orden": 53
+  },
+  {
+   "codigo": "P21_2",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "escala",
+   "titulo": "En función de su experiencia con los canales de atención de {P4}, en una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con el Call Center?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "orden": 54
+  },
+  {
+   "codigo": "P21_3",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "escala",
+   "titulo": "En función de su experiencia con los canales de atención de {P4}, en una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con WhatsApp?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "3"
+    ]
+   },
+   "orden": 55
+  },
+  {
+   "codigo": "P21_4",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "escala",
+   "titulo": "En función de su experiencia con los canales de atención de {P4}, en una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con las redes sociales ({P20})?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    },
+    "{P20}": {
+     "1": "FB Messenger",
+     "2": "X",
+     "3": "Instagram"
+    }
+   },
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "4"
+    ]
+   },
+   "orden": 56
+  },
+  {
+   "codigo": "P21_5",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "escala",
+   "titulo": "En función de su experiencia con los canales de atención de {P4}, en una escala del 1 al 5, donde 1 es nada satisfecho y 5 muy satisfecho, ¿qué tan satisfecho se siente con su experiencia de uso de la aplicación móvil bancaria (App móvil)?",
+   "obligatoria": true,
+   "piping": {
+    "{P4}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "escala": {
+    "min": 1,
+    "max": 5,
+    "etiqueta_min": "Nada satisfecho",
+    "etiqueta_max": "Muy satisfecho"
+   },
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P19",
+    "op": "en",
+    "valores": [
+     "5"
+    ]
+   },
+   "orden": 57
+  },
+  {
+   "codigo": "P22",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio una calificación de {P21_1} a agencias? ¿Qué deben mejorar para que dé una nota mayor?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_1}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 1 a 3.",
+   "mostrar_si": {
+    "p": "P21_1",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Tiempos de espera"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Claridad de información"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Atención / Amabilidad del personal"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Asesoramiento en productos"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Resolución de trámites/ gestiones"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 58
+  },
+  {
+   "codigo": "P23",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio esa calificación ({P21_1}) a agencias?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_1}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 4 y 5.",
+   "mostrar_si": {
+    "p": "P21_1",
+    "op": "mayor_igual",
+    "valor": 4
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Rapidez de atención"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Atención / Amabilidad del personal"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Resolución de trámites/ gestiones"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Claridad de información"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Asesoramiento en productos"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 59
+  },
+  {
+   "codigo": "P24",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio una calificación de {P21_2} a Call Center? ¿Qué deben mejorar para que dé una nota mayor?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_2}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 1 a 3.",
+   "mostrar_si": {
+    "p": "P21_2",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Tiempos de espera"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Claridad de información"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Atención / Amabilidad del personal"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Asesoramiento en productos"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Resolución de trámites/ gestiones"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Transferencias múltiples/“me pasaron”"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Seguimiento deficiente"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Verificación de identidad larga o repetitiva"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Facilidad del IVR (Menú poco claro)"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Cuando llamo el número no está disponible"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 60
+  },
+  {
+   "codigo": "P25",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio esa calificación ({P21_2}) a Call Center?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_2}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 4 y 5.",
+   "mostrar_si": {
+    "p": "P21_2",
+    "op": "mayor_igual",
+    "valor": 4
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Rapidez de atención"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Atención / Amabilidad del personal"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Resolución de trámites/ gestiones"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Claridad de información"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Asesoramiento en productos"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Resolución al primer contacto"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Facilidad del IVR (Menú claro)"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Seguridad y validación ágil"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Me contestan a mi primera llamada"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 61
+  },
+  {
+   "codigo": "P26",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio una calificación de {P21_3} a WhatsApp? ¿Qué deben mejorar para que dé una nota mayor?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_3}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 1 a 3.",
+   "mostrar_si": {
+    "p": "P21_3",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Claridad de información"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Atención / Amabilidad del personal"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Limitación de trámites disponibles"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Resolución de trámites/ gestiones"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "No hay derivación a ejecutivo cuando se requiere"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Seguimiento deficiente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Respuestas lentas/tiempos entre mensajes"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Menú confuso"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 62
+  },
+  {
+   "codigo": "P27",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio esa calificación ({P21_3}) a WhatsApp?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_3}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 4 y 5.",
+   "mostrar_si": {
+    "p": "P21_3",
+    "op": "mayor_igual",
+    "valor": 4
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Respuesta rápida"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Facilidad para consultas"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Derivación ágil a ejecutivo cuando hace falta"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Instrucciones claras y enlaces útiles"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Amplia variedad de gestiones disponibles"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Seguridad"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Horarios de atención"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Puedo descargar mi estado de cuenta"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 63
+  },
+  {
+   "codigo": "P28",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio una calificación de {P21_4} a redes sociales? ¿Qué deben mejorar para que dé una nota mayor?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_4}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 1 a 3.",
+   "mostrar_si": {
+    "p": "P21_4",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Tiempos de respuesta"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Respuestas con poca personalización"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "No dan resolución"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Falta de seguimiento"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Mejorar atención / amabilidad"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Solicitud de datos sensibles"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Falta de conocimiento de productos"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Enlaces o instrucciones poco claros"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 64
+  },
+  {
+   "codigo": "P29",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio esa calificación ({P21_4}) a redes sociales?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_4}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 4 y 5.",
+   "mostrar_si": {
+    "p": "P21_4",
+    "op": "mayor_igual",
+    "valor": 4
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Respuesta rápida"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Resolución efectiva"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Personalización (entienden mi caso)"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Tono empático y profesional"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atención / amabilidad"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Escalamiento ágil a expertos"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Comunicación clara"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 65
+  },
+  {
+   "codigo": "P30",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio una calificación de {P21_5} a App móvil? ¿Qué deben mejorar para que dé una nota mayor?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_5}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 1 a 3.",
+   "mostrar_si": {
+    "p": "P21_5",
+    "op": "menor_igual",
+    "valor": 3
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Estabilidad/errores/caídas"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Lentitud/rendimiento"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Dificultad de navegación / Confusión"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Funciones faltantes",
+     "abre_texto": "¿Cuáles funcionalidades le faltan?"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Inicio de sesión problemático"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Procesos largos"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Seguridad/percepción de riesgo"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Soporte en app insuficiente (chat/ayuda)"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Indisponibilidad por mantenimiento"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 66
+  },
+  {
+   "codigo": "P31",
+   "seccion": "CSAT - Canales de atención",
+   "tipo": "multiple",
+   "titulo": "¿Por qué razón dio esa calificación ({P21_5}) a App móvil?",
+   "obligatoria": true,
+   "piping": {
+    "{P21_5}": "valor"
+   },
+   "rotar": true,
+   "instruccion": "RM. Razones de notas 4 y 5.",
+   "mostrar_si": {
+    "p": "P21_5",
+    "op": "mayor_igual",
+    "valor": 4
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Estabilidad y confiabilidad"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Velocidad de carga"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Facilidad de uso/navegación intuitiva"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Funcionalidades completas (lo que necesito está)"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Inicio de sesión sencillo y seguro"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Flujo de tareas corto (pocos pasos)"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Es segura"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 67
+  },
+  {
+   "codigo": "P32",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "unica",
+   "titulo": "De los bancos con los que me dijo que tiene productos, ¿cuál diría que es su banco secundario?, es decir, el segundo con el que tiene más productos bancarios.",
+   "obligatoria": true,
+   "instruccion": "RU. Se muestran los bancos de P3 sin el banco principal.",
+   "mostrar_si": {
+    "p": "P4",
+    "op": "no_en",
+    "valores": [
+     "1"
+    ]
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Banco Cuscatlán"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "BAC - Banco de América Central"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Davivienda"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "BANPAÍS"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Atlántida"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Banco de Occidente"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "FICOHSA"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Banco Promerica"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "LAFISE"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "FICENSA"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "Azteca"
+    },
+    {
+     "codigo": "12",
+     "etiqueta": "BANRURAL"
+    },
+    {
+     "codigo": "13",
+     "etiqueta": "POPULAR"
+    },
+    {
+     "codigo": "14",
+     "etiqueta": "BANCA FE"
+    },
+    {
+     "codigo": "15",
+     "etiqueta": "Banco Honduras"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Ninguno"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro banco (el mencionado en P3)"
+    }
+   ],
+   "opciones_desde": {
+    "pregunta": "P3",
+    "modo": "marcadas",
+    "siempre": [
+     "97"
+    ]
+   },
+   "ocultar_marcadas_en": {
+    "pregunta": "P4",
+    "excepto": []
+   },
+   "autocompletar_si_una": true,
+   "orden": 68
+  },
+  {
+   "codigo": "P33",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "escala",
+   "titulo": "Con respecto a su experiencia con {P32}, ¿qué tan probable es que recomiende los productos y servicios a sus familiares y amigos?",
+   "obligatoria": true,
+   "escala": {
+    "min": 1,
+    "max": 10,
+    "etiqueta_min": "No lo recomendaría",
+    "etiqueta_max": "Lo recomendaría totalmente"
+   },
+   "piping": {
+    "{P32}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P4",
+      "op": "no_en",
+      "valores": [
+       "1"
+      ]
+     },
+     {
+      "p": "P32",
+      "op": "en",
+      "valores": [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15"
+      ]
+     }
+    ]
+   },
+   "instruccion": "RU. 9 y 10 = alta recomendación; 7 y 8 = neutros; 1 a 6 = baja recomendación.",
+   "orden": 69
+  },
+  {
+   "codigo": "P33_1",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no recomendaría {P32}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P33",
+    "op": "menor_igual",
+    "valor": 6
+   },
+   "piping": {
+    "{P32}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 70
+  },
+  {
+   "codigo": "P33_2",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que hacer {P32} para que usted le brinde una nota de 9 o 10 y esté totalmente dispuesto a recomendarlo?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P33",
+      "op": "mayor_igual",
+      "valor": 7
+     },
+     {
+      "p": "P33",
+      "op": "menor_igual",
+      "valor": 8
+     }
+    ]
+   },
+   "piping": {
+    "{P32}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 71
+  },
+  {
+   "codigo": "P33_3",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "¿Por qué está totalmente dispuesto a recomendar {P32}?",
+   "obligatoria": true,
+   "casillas": 3,
+   "casillas_obligatorias": 1,
+   "instruccion": "Encuestador, insistir 2 veces más: ¿Algo más? ¿Algo más?",
+   "mostrar_si": {
+    "p": "P33",
+    "op": "mayor_igual",
+    "valor": 9
+   },
+   "piping": {
+    "{P32}": {
+     "1": "Banco Cuscatlán",
+     "2": "BAC - Banco de América Central",
+     "3": "Davivienda",
+     "4": "BANPAÍS",
+     "5": "Atlántida",
+     "6": "Banco de Occidente",
+     "7": "FICOHSA",
+     "8": "Banco Promerica",
+     "9": "LAFISE",
+     "10": "FICENSA",
+     "11": "Azteca",
+     "12": "BANRURAL",
+     "13": "POPULAR",
+     "14": "BANCA FE",
+     "15": "Banco Honduras"
+    }
+   },
+   "orden": 72
+  },
+  {
+   "codigo": "P34",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "unica",
+   "titulo": "¿Conoce Banco Cuscatlán?",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P3",
+    "op": "no_en",
+    "valores": [
+     "1"
+    ]
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No"
+    }
+   ],
+   "orden": 73
+  },
+  {
+   "codigo": "P35",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "Si tuviera que describir con 2 palabras (adjetivos calificativos) a Banco Cuscatlán, ¿cuáles serían?",
+   "obligatoria": true,
+   "instruccion": "Respuesta espontánea.",
+   "casillas": 2,
+   "casillas_obligatorias": 2,
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P4",
+      "op": "no_en",
+      "valores": [
+       "1"
+      ]
+     },
+     {
+      "alguna": [
+       {
+        "p": "P3",
+        "op": "en",
+        "valores": [
+         "1"
+        ]
+       },
+       {
+        "p": "P34",
+        "op": "en",
+        "valores": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "orden": 74
+  },
+  {
+   "codigo": "P36",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "unica",
+   "titulo": "¿Posee productos con Banco Cuscatlán?",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P34",
+    "op": "en",
+    "valores": [
+     "1"
+    ]
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No"
+    }
+   ],
+   "orden": 75
+  },
+  {
+   "codigo": "P37",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "unica",
+   "titulo": "¿Consideraría a Banco Cuscatlán para adquirir productos y servicios?",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "mostrar_si": {
+    "p": "P36",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sí"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "No"
+    }
+   ],
+   "orden": 76
+  },
+  {
+   "codigo": "P38",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "¿Por qué no lo consideraría?",
+   "obligatoria": true,
+   "casillas": 1,
+   "casillas_obligatorias": 1,
+   "mostrar_si": {
+    "p": "P37",
+    "op": "en",
+    "valores": [
+     "2"
+    ]
+   },
+   "orden": 77
+  },
+  {
+   "codigo": "P39",
+   "seccion": "Evaluación Banco Cuscatlán",
+   "tipo": "abierta",
+   "titulo": "¿Qué tendría que hacer Banco Cuscatlán para convertirse en su banco principal?",
+   "obligatoria": true,
+   "instruccion": "Encuestador, insistir 1 vez más: ¿Algo más?",
+   "casillas": 2,
+   "casillas_obligatorias": 1,
+   "mostrar_si": {
+    "todas": [
+     {
+      "p": "P4",
+      "op": "no_en",
+      "valores": [
+       "1"
+      ]
+     },
+     {
+      "alguna": [
+       {
+        "p": "P3",
+        "op": "en",
+        "valores": [
+         "1"
+        ]
+       },
+       {
+        "p": "P34",
+        "op": "en",
+        "valores": [
+         "1"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "orden": 78
+  },
+  {
+   "codigo": "P40",
+   "seccion": "Consumo de medios",
+   "tipo": "multiple",
+   "titulo": "¿Qué medio o medios diría usted que acostumbra a poner más atención y/o estar más expuesto?",
+   "obligatoria": true,
+   "instruccion": "RM.",
+   "rotar": true,
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Televisión por cable"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Televisión nacional"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Radio"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Facebook"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Instagram"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "TikTok"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Periódicos impresos"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Periódicos digitales"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Publicidad en exteriores como vallas, MUPI, traseras de bus"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Correos promocionales"
+    },
+    {
+     "codigo": "11",
+     "etiqueta": "YouTube"
+    },
+    {
+     "codigo": "12",
+     "etiqueta": "Buscadores web (ejemplo Google/Yahoo)"
+    },
+    {
+     "codigo": "97",
+     "etiqueta": "Otras",
+     "abre_texto": "Especifique"
+    },
+    {
+     "codigo": "99",
+     "etiqueta": "No sabe / No responde",
+     "exclusiva": true,
+     "no_leer": true
+    }
+   ],
+   "orden": 79
+  },
+  {
+   "codigo": "P41",
+   "seccion": "Demográficos",
+   "tipo": "unica",
+   "titulo": "Género",
+   "obligatoria": true,
+   "instruccion": "Registre género por vista, no preguntar.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Mujer"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Hombre"
+    }
+   ],
+   "orden": 80
+  },
+  {
+   "codigo": "P42",
+   "seccion": "Demográficos",
+   "tipo": "numero",
+   "titulo": "¿Cuál es su edad exacta?",
+   "obligatoria": true,
+   "instruccion": "Edades de 18 a 60 años.",
+   "rango": {
+    "min": 18,
+    "max": 60
+   },
+   "orden": 81
+  },
+  {
+   "codigo": "P43",
+   "seccion": "Demográficos",
+   "tipo": "unica",
+   "titulo": "¿Cuál es su último año de estudio cursado?",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Sin estudios"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Primaria completa"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Secundaria completa"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Bachillerato"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Técnico completo"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Universidad completa"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Universidad incompleta"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Posgrado"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Maestría o Doctorado completo"
+    }
+   ],
+   "orden": 82
+  },
+  {
+   "codigo": "P44",
+   "seccion": "Demográficos",
+   "tipo": "unica",
+   "titulo": "¿Cuál es su ocupación, es decir, qué clase de trabajo desempeña para vivir?",
+   "obligatoria": true,
+   "instruccion": "RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Empleado"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "Dueño de negocio"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "Comerciante"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "Profesional independiente"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "Estudiante"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Estudiante y trabajador"
+    },
+    {
+     "codigo": "7",
+     "etiqueta": "Desempleado"
+    },
+    {
+     "codigo": "8",
+     "etiqueta": "Ama de casa"
+    },
+    {
+     "codigo": "9",
+     "etiqueta": "Jubilado"
+    },
+    {
+     "codigo": "10",
+     "etiqueta": "Oficios varios (carpintero, albañil, etc.)"
+    },
+    {
+     "codigo": "98",
+     "etiqueta": "Otro",
+     "abre_texto": "Especifique"
+    }
+   ],
+   "orden": 83
+  },
+  {
+   "codigo": "P45",
+   "seccion": "Demográficos",
+   "tipo": "unica",
+   "titulo": "Únicamente para fines estadísticos, de los siguientes intervalos de ingresos que le mostraré de forma aproximada, ¿cuál es el rango de ingresos familiares de su hogar? Es decir, la suma del ingreso de todas las personas que trabajan en su hogar.",
+   "obligatoria": true,
+   "instruccion": "Mostrar los rangos. RU.",
+   "opciones": [
+    {
+     "codigo": "1",
+     "etiqueta": "Menos de L 6,001 al mes"
+    },
+    {
+     "codigo": "2",
+     "etiqueta": "L 6,001 a L 20,200 al mes"
+    },
+    {
+     "codigo": "3",
+     "etiqueta": "L 20,201 a L 40,500 al mes"
+    },
+    {
+     "codigo": "4",
+     "etiqueta": "L 40,501 a L 70,800 al mes"
+    },
+    {
+     "codigo": "5",
+     "etiqueta": "L 70,801 a L 101,200 al mes"
+    },
+    {
+     "codigo": "6",
+     "etiqueta": "Más de L 101,201 al mes"
+    }
+   ],
+   "orden": 84
+  },
+  {
+   "codigo": "P46_1",
+   "seccion": "Demográficos",
+   "tipo": "texto",
+   "titulo": "Nombre",
+   "obligatoria": false,
+   "texto_previo": "¿Podría darme su nombre, un teléfono y correo electrónico para contactarlo y que puedan validar mi trabajo?",
+   "instruccion": "No obligatorio.",
+   "orden": 85
+  },
+  {
+   "codigo": "P46_2",
+   "seccion": "Demográficos",
+   "tipo": "telefono",
+   "titulo": "Celular",
+   "obligatoria": false,
+   "instruccion": "No obligatorio. 8 dígitos.",
+   "validacion": {
+    "regex": "^\\d{4}-?\\d{4}$",
+    "mensaje": "Ingrese un celular de 8 dígitos."
+   },
+   "orden": 86
+  },
+  {
+   "codigo": "P46_3",
+   "seccion": "Demográficos",
+   "tipo": "texto",
+   "titulo": "Correo electrónico",
+   "obligatoria": false,
+   "instruccion": "No obligatorio.",
+   "validacion": {
+    "regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+    "mensaje": "Revise el correo electrónico."
+   },
+   "orden": 87
+  },
+  {
+   "codigo": "P47",
+   "seccion": "Control de campo",
+   "tipo": "unica",
+   "titulo": "Municipio de levantamiento",
+   "obligatoria": true,
+   "instruccion": "No se pregunta. Se recuerda durante el día.",
+   "recordar": "dia",
+   "mostrar_al_terminar": true,
+   "opciones_de_lista": "MUNICIPIOS",
+   "orden": 88
+  },
+  {
+   "codigo": "P48",
+   "seccion": "Control de campo",
+   "tipo": "texto",
+   "titulo": "Nombre del encuestador",
+   "obligatoria": true,
+   "instruccion": "No se pregunta: escriba su nombre completo. Se recuerda en este equipo.",
+   "recordar": "equipo",
+   "mostrar_al_terminar": true,
+   "orden": 89
+  }
+ ]
+}
