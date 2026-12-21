@@ -1,0 +1,41 @@
+.seguimiento main{max-width:1080px;padding-bottom:32px}
+.seguimiento .logo{padding-bottom:32px}
+.seguimiento [hidden]{display:none}
+#cargando{color:var(--suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+.filtros label{font-size:14px;color:var(--suave)}
+.filtros select{display:block;font:inherit;font-size:16px;color:var(--texto);min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--borde);border-radius:10px;background:#fff}
+.filtros .btn{min-height:44px;padding:8px 16px;font-size:16px}
+#hora{margin:0 0 10px;font-size:14px;color:var(--suave)}
+#aviso{margin:0 0 12px}
+#aviso:empty{display:none}
+#contenido{display:grid;gap:16px;transition:opacity .15s}
+#contenido.cargando{opacity:.5}
+#contenido>section{min-width:0}
+.seguimiento .tarjeta h2{text-transform:none;letter-spacing:0;font-size:17px;color:var(--texto);margin-bottom:12px}
+.cifra{margin:0;color:var(--suave)}
+.cifra b{font-size:52px;line-height:1.1;font-weight:700;color:var(--texto)}
+.medidor{height:12px;border-radius:6px;background:#dce8f5;overflow:hidden;margin:10px 0 16px}
+.medidor div{height:100%;background:var(--azul2);border-radius:0 4px 4px 0}
+#otros{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}
+#otros div{display:flex;gap:8px;align-items:baseline}
+#otros dt{order:2;font-size:15px;color:var(--suave)}
+#otros dd{margin:0;font-weight:700;font-size:20px}
+.desliza{overflow-x:auto}
+.seguimiento table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.seguimiento th,.seguimiento td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--borde);white-space:nowrap}
+.seguimiento thead th{font-size:14px;font-weight:600;color:var(--suave)}
+.seguimiento th:first-child{text-align:left;position:sticky;left:0;background:#fff}
+.seguimiento tbody th{font-weight:500;white-space:normal;min-width:128px}
+.seguimiento td.fuerte,.seguimiento tfoot :is(th,td){font-weight:700}
+.seguimiento tfoot :is(th,td){border-bottom:0}
+.seguimiento td.cero{color:var(--suave)}
+.seguimiento .barra-celda{width:45%;min-width:110px}
+.seguimiento td .medidor{margin:0}
+.seguimiento td.vacio{text-align:left;color:var(--suave)}
+@media (max-width:520px){
+  .seguimiento .tarjeta{padding:16px}
+  .seguimiento th,.seguimiento td{padding:9px 6px}
+  .seguimiento tbody th{min-width:104px}
+  .seguimiento .barra-celda{display:none}
+}

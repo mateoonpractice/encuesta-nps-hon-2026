@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seguimiento de campo · NPS Competitivo HON 2026</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="seguimiento.css">
+</head>
+<body class="seguimiento">
+<header class="barra"><div class="marca">NPS Competitivo HON 2026 · Seguimiento de campo</div></header>
+<div id="aviso-prueba" class="aviso-prueba" hidden>MODO PRUEBA: aquí se ven solo las entrevistas de prueba.</div>
+<main>
+  <p class="error" id="aviso" role="alert"></p>
+  <p id="cargando">Cargando el avance…</p>
+  <div id="tablero" hidden>
+    <div class="filtros">
+      <label>Período
+        <select id="periodo"><option value="todo">Todo el campo</option><option value="hoy">Hoy</option><option value="ayer">Ayer</option><option value="7">Últimos 7 días</option></select></label>
+      <label>Municipio <select id="municipio"><option value="">Todos</option></select></label>
+      <button class="btn sec" id="actualizar" type="button">Actualizar</button>
+      <p id="hora" aria-live="polite"></p>
+    </div>
+    <div id="contenido">
+      <section class="tarjeta total">
+        <h2>Encuestas completas</h2>
+        <p class="cifra"><b id="completas"></b> <span id="de-meta"></span></p>
+        <div class="medidor" id="medidor"><div></div></div>
+        <dl id="otros"></dl>
+      </section>
+      <section class="tarjeta"><h2>Completas por banco principal</h2><div class="desliza"><table id="t-banco"></table></div></section>
+      <section class="tarjeta"><h2>Completas por encuestador y banco principal</h2><div class="desliza"><table id="t-persona"></table></div></section>
+      <section class="tarjeta"><h2>Completas por municipio y banco principal</h2><div class="desliza"><table id="t-municipio"></table></div></section>
+    </div>
+  </div>
+</main>
+<footer class="logo"><img src="logo-marketing-plus.png" alt="Marketing Plus · customer intelligence" width="210" height="28"></footer>
+<script src="config.js"></script>
+<script src="exportar.js"></script>
+<script src="avance.js"></script>
+<script src="seguimiento.js"></script>
+</body>
+</html>

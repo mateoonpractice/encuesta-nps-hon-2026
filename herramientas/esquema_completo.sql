@@ -249,3 +249,23 @@ grant  execute on function public.nps_guardar_entrevista(jsonb), public.nps_expo
 
 -- Clave de descarga (la pone el dueño a mano en el SQL Editor; nunca en el repo):
 -- insert into privado.nps_config(clave_hash) values (extensions.crypt('CLAVE-LARGA', extensions.gen_salt('bf')));
+
+-- ============================================================
+-- Seguimiento de campo (seguimiento.html): solo conteos y nombre del encuestador, nunca respuestas ni datos del entrevistado.
+-- Pública, sin clave (decisión de Mateo, 2026-12-21): cualquiera con el enlace la ve. No agregar aquí respuestas ni datos personales.
+-- ============================================================
+create or replace function public.nps_seguimiento()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'ultima', (select jsonb_object_agg(case when u.es_prueba then 'prueba' else 'real' end, u.f)
+                 from (select e.es_prueba, max(e.recibido_en) f from public.nps_entrevistas e group by 1) u),
+    'filas', coalesce((select jsonb_agg(to_jsonb(t)) from (
+        select e.es_prueba, e.estado,
+               to_char(coalesce(e.inicio, e.recibido_en) at time zone 'America/Tegucigalpa', 'YYYY-MM-DD') as dia,
+               e.respuestas->>'P47' as municipio, e.respuestas->>'P4' as banco,
+               btrim(regexp_replace(coalesce(e.respuestas->>'P48', ''), '\s+', ' ', 'g')) as encuestador,
+               count(*)::int as n
+          from public.nps_entrevistas e group by 1, 2, 3, 4, 5, 6) t), '[]'::jsonb));
+$$;
+revoke execute on function public.nps_seguimiento() from public;
+grant  execute on function public.nps_seguimiento() to anon, authenticated;
