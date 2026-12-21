@@ -249,3 +249,35 @@ grant  execute on function public.nps_guardar_entrevista(jsonb), public.nps_expo
 
 -- Clave de descarga (la pone el dueño a mano en el SQL Editor; nunca en el repo):
 -- insert into privado.nps_config(clave_hash) values (extensions.crypt('CLAVE-LARGA', extensions.gen_salt('bf')));
+
+-- ============================================================
+-- Seguimiento de campo (seguimiento.html): solo conteos y nombre del encuestador, nunca respuestas ni datos del entrevistado.
+-- Acepta la clave de seguimiento (para supervisores) o la clave de descarga.
+-- ============================================================
+create table privado.nps_config_seguimiento (clave_hash text not null);
+revoke all on privado.nps_config_seguimiento from public, anon, authenticated;
+
+create or replace function public.nps_seguimiento(p_clave text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare ok boolean;
+begin
+  select exists (
+    select 1 from (select c.clave_hash from privado.nps_config_seguimiento c union all select d.clave_hash from privado.nps_config d) k
+     where k.clave_hash = extensions.crypt(coalesce(p_clave, ''), k.clave_hash)) into ok;
+  if not ok then perform pg_sleep(1); raise exception 'clave_incorrecta'; end if;
+  return jsonb_build_object(
+    'ultima', (select jsonb_object_agg(case when u.es_prueba then 'prueba' else 'real' end, u.f)
+                 from (select e.es_prueba, max(e.recibido_en) f from public.nps_entrevistas e group by 1) u),
+    'filas', coalesce((select jsonb_agg(to_jsonb(t)) from (
+        select e.es_prueba, e.estado,
+               to_char(coalesce(e.inicio, e.recibido_en) at time zone 'America/Tegucigalpa', 'YYYY-MM-DD') as dia,
+               e.respuestas->>'P47' as municipio, e.respuestas->>'P4' as banco,
+               btrim(regexp_replace(coalesce(e.respuestas->>'P48', ''), '\s+', ' ', 'g')) as encuestador,
+               count(*)::int as n
+          from public.nps_entrevistas e group by 1, 2, 3, 4, 5, 6) t), '[]'::jsonb));
+end $$;
+revoke execute on function public.nps_seguimiento(text) from public;
+grant  execute on function public.nps_seguimiento(text) to anon, authenticated;
+
+-- Clave de seguimiento (la pone el dueño a mano en el SQL Editor; nunca en el repo):
+-- insert into privado.nps_config_seguimiento(clave_hash) values (extensions.crypt('CLAVE-LARGA', extensions.gen_salt('bf')));

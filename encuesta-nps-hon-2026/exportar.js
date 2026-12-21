@@ -105,7 +105,8 @@
     cuota.filas.push(["Total", ...BANCOS_CUOTA.map((b) => `${porBanco[b]} / ${metaBanco}`), tot, totMeta, Math.round((tot / totMeta) * 100) / 100]);
     return [base, etq, dicc, cuota, avLugar, avEnc, avDia];
   }
-  const api = { hojas, columnas };
+  const metaDe = (municipio) => META[municipio] || 16;   // meta por banco en ese municipio
+  const api = { hojas, columnas, BANCOS_CUOTA, metaDe };
   if (typeof module !== "undefined") module.exports = api;
   if (typeof window !== "undefined") window.Exportar = api;
 })();
