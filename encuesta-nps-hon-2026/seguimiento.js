@@ -3,9 +3,8 @@
   const C = window.CONFIG, { BANCOS_CUOTA, metaDe } = window.Exportar;
   const $ = (id) => document.getElementById(id);
   const PRUEBA = new URLSearchParams(location.search).get("prueba") === "1";
-  const GUARDADA = C.PREFIJO + "clave_seguimiento";
   const CADA_MS = 5 * 60 * 1000;
-  let clave = "", datos = null, cuest = null, ultimaCarga = 0, cargando = false;
+  let datos = null, cuest = null, ultimaCarga = 0, cargando = false;
 
   const n = (x) => x.toLocaleString("en-US");   // coma de miles, como se usa en Honduras
   const dia = (d) => new Intl.DateTimeFormat("sv-SE", { timeZone: C.ZONA }).format(d);
@@ -16,16 +15,14 @@
   const banco = (c) => cuest.preguntas.find((q) => q.codigo === "P4").opciones.find((o) => o.codigo === c).etiqueta;
   const corto = (c) => banco(c).split(" - ")[0].replace(/^Banco (de )?/, "");
 
-  async function pedir(p_clave) {
+  async function pedir() {
     let r;
     try {
       r = await fetch(C.SUPABASE_URL + "/rest/v1/rpc/" + C.RPC_SEGUIMIENTO, {
-        method: "POST", headers: { apikey: C.SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_clave }) });
+        method: "POST", headers: { apikey: C.SUPABASE_KEY, "Content-Type": "application/json" }, body: "{}" });
     } catch { throw new Error("Sin conexión."); }
-    const d = await r.json().catch(() => null);
-    if (!r.ok) throw Object.assign(new Error(d && d.message === "clave_incorrecta" ? "Clave incorrecta." : "No se pudo cargar el avance. Intente de nuevo."),
-      { clave: !!d && d.message === "clave_incorrecta" });
-    return d;
+    if (!r.ok) throw new Error("No se pudo cargar el avance.");
+    return r.json();
   }
 
   function medidor(caja, valor, meta) {
@@ -95,41 +92,37 @@
     $("hora").textContent = `Actualizado: ${hora(ultimaCarga)}` + (ultima ? ` · Última entrevista recibida: ${hora(ultima)}` : "");
   }
 
-  async function cargar(nueva) {
+  async function cargar() {
     if (cargando) return;
     cargando = true;
-    $("entrar").disabled = $("actualizar").disabled = true;
+    $("actualizar").disabled = true;
     $("contenido").classList.add("cargando");
-    $("msg").textContent = $("aviso").textContent = "";
     try {
-      const d = await pedir(nueva);
+      const d = await pedir();
       if (!cuest) {
-        const c = await fetch("cuestionario.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { throw new Error("No se pudo cargar el cuestionario. Intente de nuevo."); });
+        const c = await fetch("cuestionario.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { throw new Error("No se pudo cargar el cuestionario."); });
         for (const m of c.listas.MUNICIPIOS) { const o = el("option", m.etiqueta); o.value = m.codigo; $("municipio").append(o); }
         cuest = c;
       }
-      datos = d; clave = nueva; ultimaCarga = Date.now();
-      sessionStorage.setItem(GUARDADA, clave);
-      $("entrada").hidden = true; $("tablero").hidden = false;
+      datos = d; ultimaCarga = Date.now();
+      $("cargando").hidden = true; $("tablero").hidden = false;
+      $("aviso").textContent = "";
       pintar();
     } catch (e) {
-      if (e.clave) { sessionStorage.removeItem(GUARDADA); clave = ""; $("entrada").hidden = false; $("tablero").hidden = true; }
-      $(clave ? "aviso" : "msg").textContent = e.message + (clave ? " Se muestran los últimos datos recibidos." : "");
+      $("aviso").textContent = e.message + (datos ? " Se muestran los últimos datos recibidos." : " Se volverá a intentar en 30 segundos.");
     } finally {
       cargando = false;
-      $("entrar").disabled = $("actualizar").disabled = false;
+      $("actualizar").disabled = false;
       $("contenido").classList.remove("cargando");
     }
   }
 
-  const refrescar = () => { if (clave && !document.hidden && Date.now() - ultimaCarga >= CADA_MS) cargar(clave); };
+  const refrescar = () => { if (!document.hidden && Date.now() - ultimaCarga >= CADA_MS) cargar(); };
   $("aviso-prueba").hidden = !PRUEBA;
-  $("entrada").addEventListener("submit", (ev) => { ev.preventDefault(); cargar($("clave").value); });
-  $("actualizar").addEventListener("click", () => cargar(clave));
+  $("actualizar").addEventListener("click", cargar);
   $("periodo").addEventListener("change", pintar);
   $("municipio").addEventListener("change", pintar);
   document.addEventListener("visibilitychange", refrescar);
   setInterval(refrescar, 30 * 1000);
-  const guardada = sessionStorage.getItem(GUARDADA);
-  if (guardada) cargar(guardada);
+  cargar();
 })();

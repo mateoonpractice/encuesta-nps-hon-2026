@@ -13,13 +13,8 @@
 <header class="barra"><div class="marca">NPS Competitivo HON 2026 · Seguimiento de campo</div></header>
 <div id="aviso-prueba" class="aviso-prueba" hidden>MODO PRUEBA: aquí se ven solo las entrevistas de prueba.</div>
 <main>
-  <form id="entrada" class="tarjeta">
-    <h1>Seguimiento de campo</h1>
-    <label for="clave">Clave de seguimiento</label>
-    <input id="clave" type="password" autocomplete="current-password" required>
-    <div class="fila"><button class="btn" id="entrar" type="submit">Ver avance</button></div>
-    <p class="error" id="msg" role="alert"></p>
-  </form>
+  <p class="error" id="aviso" role="alert"></p>
+  <p id="cargando">Cargando el avance…</p>
   <div id="tablero" hidden>
     <div class="filtros">
       <label>Período
@@ -28,7 +23,6 @@
       <button class="btn sec" id="actualizar" type="button">Actualizar</button>
       <p id="hora" aria-live="polite"></p>
     </div>
-    <p class="error" id="aviso" role="alert"></p>
     <div id="contenido">
       <section class="tarjeta total">
         <h2>Encuestas completas</h2>

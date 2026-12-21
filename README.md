@@ -5,7 +5,7 @@ Réplica de la encuesta CX Bancos 2026 (`mateoonpractice/encuesta-bancos-esa-122
 
 - Formulario: https://npshon.gravitydatalabs.com/encuesta-nps-hon-2026/ (`?prueba=1` = modo prueba)
 - Descarga de la base en Excel (con clave): `.../encuesta-nps-hon-2026/descargar.html`
-- Seguimiento de campo (con clave): `.../encuesta-nps-hon-2026/seguimiento.html` (`?prueba=1` = solo entrevistas de prueba)
+- Seguimiento de campo (público, sin clave): `.../encuesta-nps-hon-2026/seguimiento.html` (`?prueba=1` = solo entrevistas de prueba)
 
 ## Estructura
 - `encuesta-nps-hon-2026/cuestionario.json`: **fuente única** del cuestionario (generado con `herramientas/build.py`). La misma versión debe estar cargada en `public.nps_cuestionario`.

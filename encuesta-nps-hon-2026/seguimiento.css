@@ -1,13 +1,13 @@
 .seguimiento main{max-width:1080px;padding-bottom:32px}
 .seguimiento .logo{padding-bottom:32px}
 .seguimiento [hidden]{display:none}
-#entrada{max-width:460px;margin:24px auto}
-#entrada label{display:block;margin-bottom:6px}
+#cargando{color:var(--suave)}
 .filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
 .filtros label{font-size:14px;color:var(--suave)}
 .filtros select{display:block;font:inherit;font-size:16px;color:var(--texto);min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--borde);border-radius:10px;background:#fff}
 .filtros .btn{min-height:44px;padding:8px 16px;font-size:16px}
 #hora{margin:0 0 10px;font-size:14px;color:var(--suave)}
+#aviso{margin:0 0 12px}
 #aviso:empty{display:none}
 #contenido{display:grid;gap:16px;transition:opacity .15s}
 #contenido.cargando{opacity:.5}
