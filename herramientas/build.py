@@ -57,7 +57,7 @@ add("P4", S1, "unica", "¿Cuál es su banco principal?, es decir, con el que pos
     opciones_desde={"pregunta": "P3", "modo": "marcadas"}, autocompletar_si_una=True,
     terminar_si=has("P4", *range(8, 16), 98), estado_si_termina=FIL)
 add("P5", S1, "multiple", "¿Por qué {P4} es su banco principal?", piping=P4, rotar=True, max_marcadas=2,
-    instruccion="Encuestador: NO leer opciones. RM, elegir solo dos opciones.",
+    instruccion="NO leer opciones. RM, elegir solo dos opciones.",
     opciones=ops((1, "Recomendación familiares / amigos"), (2, "Promociones / Beneficios"), (3, "Mejores tasas de interés"),
                  (4, "Facilidad para adquirir productos"), (5, "Experiencia digital"), (6, "Buena atención"), (7, "Es donde cancelan mi salario"),
                  (8, "Red de agencias"), (9, "Red de ATM's"), (10, "Seguridad / Confianza"), (11, "Mejores beneficios en productos"),

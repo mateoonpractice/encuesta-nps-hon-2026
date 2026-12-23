@@ -338,7 +338,7 @@
    },
    "rotar": true,
    "max_marcadas": 2,
-   "instruccion": "Encuestador: NO leer opciones. RM, elegir solo dos opciones.",
+   "instruccion": "NO leer opciones. RM, elegir solo dos opciones.",
    "opciones": [
     {
      "codigo": "1",
