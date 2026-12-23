@@ -5,7 +5,7 @@ digraph G {
  fin [label="P47 Municipio → P48 Encuestador\n(siempre, también en rechazos y filtradas)", fillcolor="#FFF2CC"];
  rech [label="Rechazo", shape=octagon, fillcolor="#F8CBAD"]; filt [label="Filtrada", shape=octagon, fillcolor="#F8CBAD"];
  A [label="ACEPTA"]; P1 [label="P1 Profesión"]; P2 [label="P2 ¿Posee productos?"]; P3 [label="P3 Bancos con productos (RM, rotar)"];
- P4 [label="P4 Banco principal\n(solo los de P3)"]; P5 [label="P5 Por qué es su principal (mín. 3)\nI1_1–I1_9 Asociación de atributos\nI2 Dos palabras"];
+ P4 [label="P4 Banco principal\n(solo los de P3)"]; P5 [label="P5 Por qué es su principal (máx. 2)\nI1_1–I1_9 Asociación de atributos\nI2 Dos palabras"];
  P6 [label="P6 NPS banco principal (1–10)\n→ P6_1 (1–6) / P6_2 (7–8) / P6_3 (9–10)"];
  P7 [label="P7 Satisfacción · P8_1–P8_6 Atributos\nP9 Facilidad"]; P91 [label="P9.1 Problemas"]; P10 [label="P10 Probabilidad de continuar"];
  P11 [label="P11 Por qué · P12 A qué banco · P13 Por qué"];

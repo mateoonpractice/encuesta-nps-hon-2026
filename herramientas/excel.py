@@ -28,6 +28,7 @@ def notas(q):
     if q.get('autocompletar_si_una'): n.append('Si queda una sola opción, se autocompleta')
     if q.get('rotar'): n.append('Opciones en orden aleatorio (Otro / Ninguno / No sé quedan al final)')
     if q.get('min_marcadas'): n.append(f"Mínimo {q['min_marcadas']} opciones marcadas")
+    if q.get('max_marcadas'): n.append(f"Máximo {q['max_marcadas']} opciones marcadas")
     if q.get('terminar_si'): n.append(f"Termina la encuesta si {words(q['terminar_si'])} → estado {q.get('estado_si_termina')}")
     if q.get('piping'): n.append('Texto dinámico: ' + ', '.join(q['piping']) + ' se reemplaza por la respuesta')
     if q.get('validacion'): n.append(q['validacion']['mensaje'])

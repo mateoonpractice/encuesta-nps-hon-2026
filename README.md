@@ -10,7 +10,7 @@ Réplica de la encuesta CX Bancos 2026 (`mateoonpractice/encuesta-bancos-esa-122
 ## Estructura
 - `encuesta-nps-hon-2026/cuestionario.json`: **fuente única** del cuestionario (generado con `herramientas/build.py`). La misma versión debe estar cargada en `public.nps_cuestionario`.
 - `motor.js`: reglas de visibilidad, filtros de opciones y limpieza de respuestas ocultas (misma semántica que `privado.cumple` en SQL).
-- `app.js`: formulario (rotación de opciones estable por entrevista, mínimo de marcadas, tipo número, preguntas que se recuerdan por día/equipo).
+- `app.js`: formulario (rotación de opciones estable por entrevista, mínimo y máximo de marcadas, tipo número, preguntas que se recuerdan por día/equipo).
 - `exportar.js` + `minixlsx.js` + `descargar.js`: Excel en el navegador (bases, diccionario, cuotas municipio × banco, avances).
 - `seguimiento.html` + `seguimiento.js` + `avance.js`: completas por banco principal, encuestador y municipio contra la meta. Lee solo conteos (RPC `nps_seguimiento`).
 - Base: comparte el proyecto Supabase de CX Bancos; todo lleva prefijo `nps_` (tablas `public.nps_cuestionario`, `public.nps_entrevistas`; RPC `nps_guardar_entrevista`, `nps_exportar_entrevistas`; `privado.nps_*`).

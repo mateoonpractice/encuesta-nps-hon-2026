@@ -56,8 +56,8 @@ add("P4", S1, "unica", "¿Cuál es su banco principal?, es decir, con el que pos
     instruccion="RU. Solo se muestran los bancos marcados en P3.", opciones=ops(*B, (98, "Otro banco (el mencionado en P3)")),
     opciones_desde={"pregunta": "P3", "modo": "marcadas"}, autocompletar_si_una=True,
     terminar_si=has("P4", *range(8, 16), 98), estado_si_termina=FIL)
-add("P5", S1, "multiple", "¿Por qué {P4} es su banco principal?", piping=P4, rotar=True, min_marcadas=3,
-    instruccion="Encuestador: NO leer opciones. RM, seleccionar al menos 3.",
+add("P5", S1, "multiple", "¿Por qué {P4} es su banco principal?", piping=P4, rotar=True, max_marcadas=2,
+    instruccion="NO leer opciones. RM, elegir solo dos opciones.",
     opciones=ops((1, "Recomendación familiares / amigos"), (2, "Promociones / Beneficios"), (3, "Mejores tasas de interés"),
                  (4, "Facilidad para adquirir productos"), (5, "Experiencia digital"), (6, "Buena atención"), (7, "Es donde cancelan mi salario"),
                  (8, "Red de agencias"), (9, "Red de ATM's"), (10, "Seguridad / Confianza"), (11, "Mejores beneficios en productos"),
@@ -197,7 +197,7 @@ add("P47", "Control de campo", "unica", "Municipio de levantamiento", instruccio
 add("P48", "Control de campo", "texto", "Nombre del encuestador", instruccion="No se pregunta: escriba su nombre completo. Se recuerda en este equipo.", recordar="equipo", mostrar_al_terminar=True)
 
 for i, q in enumerate(Q, 1): q["orden"] = i
-d = {"estudio": "NPS Competitivo Banco Cuscatlán Honduras 2026", "version": "2026-12-20.2", "zona_horaria": "America/Tegucigalpa",
+d = {"estudio": "NPS Competitivo Banco Cuscatlán Honduras 2026", "version": "2026-12-23.1", "zona_horaria": "America/Tegucigalpa",
      "cierre": "¡Muchas gracias por su tiempo y su opinión!",
      "listas": {"MUNICIPIOS": [{"codigo": "1", "etiqueta": "Comayagua", "region": "Centro occidental"}, {"codigo": "2", "etiqueta": "Tegucigalpa", "region": "Centro oriental"},
                                {"codigo": "3", "etiqueta": "San Pedro Sula", "region": "Noroccidental"}, {"codigo": "4", "etiqueta": "La Ceiba", "region": "Nororiental"},
