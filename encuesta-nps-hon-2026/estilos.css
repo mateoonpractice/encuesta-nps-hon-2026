@@ -18,6 +18,7 @@ h2{font-size:15px;margin:0 0 6px;color:var(--suave);font-weight:600;text-transfo
 .op{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--borde);border-radius:10px;background:#fff;cursor:pointer;min-height:52px}
 .op input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--azul2)}
 .op.marcada{border-color:var(--azul2);background:#eaf2fb}
+.op.bloqueada{opacity:.5;cursor:not-allowed}
 .op .cod{color:var(--suave);font-variant-numeric:tabular-nums;min-width:26px}
 .op.noleer{font-style:italic;color:var(--suave)}
 .tag{font-size:12px;font-style:normal;font-weight:700;background:#e5e7eb;color:#374151;border-radius:6px;padding:1px 6px;margin-left:6px}

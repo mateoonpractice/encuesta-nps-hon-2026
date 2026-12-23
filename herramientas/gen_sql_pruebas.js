@@ -35,7 +35,8 @@ ok("pausada tras filtro", par, "incompleta");
 ok("misma entrevista cerrada", { ...par, estado: "filtrada", respuestas: R.E }, "filtrada");
 ok("reenvío de cerrada", { ...par, estado: "filtrada", respuestas: R.E }, "filtrada");
 // Casos que deben fallar
-malo("P5 con 2 opciones", env({ ...R.A, P5: ["1", "2"] }, "completa"), "faltan_opciones: P5");
+ok("P5 con 2 opciones", env({ ...R.A, P5: ["1", "2"] }, "completa"), "completa");
+malo("P5 con 3 opciones", env({ ...R.A, P5: ["1", "2", "3"] }, "completa"), "sobran_opciones: P5");
 malo("P4 no marcado en P3", env({ ...R.B, P4: "5" }, "completa"), "opcion_invalida: P4");
 malo("P32 igual al principal", env({ ...R.B, P32: "2" }, "completa"), "opcion_invalida: P32");
 malo("P12 igual al principal", env({ ...R.A, P12: "1" }, "completa"), "opcion_invalida: P12");

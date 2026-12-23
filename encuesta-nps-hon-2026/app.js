@@ -144,6 +144,13 @@
   }
   function continuar(id) {
     ent = leerEnt(id);
+    // Entrevista pausada con otra versión del cuestionario: sigue con la actual y vuelve a preguntar lo que ya no cumple el máximo.
+    if (ent.version !== CUEST.version) {
+      ent.version = CUEST.version;
+      for (const q of CUEST.preguntas) if (q.max_marcadas && lista(ent.respuestas, q.codigo).length > q.max_marcadas) {
+        delete ent.respuestas[q.codigo]; delete ent.respuestas[q.codigo + "__txt"];
+      }
+    }
     const { visibles } = ruta(CUEST, ent.respuestas);
     const sig = visibles.find((q) => ent.respuestas[q.codigo] === undefined) || visibles[visibles.length - 1];
     ent.pila = visibles.slice(0, visibles.indexOf(sig)).map((q) => q.codigo);
@@ -201,14 +208,17 @@
       const ops = ordenar(q, opcionesVisibles(q, r, CUEST.listas, IDX));
       let filtro = "";
       const caja = el("div", { class: "opciones", role: tipo === "unica" ? "radiogroup" : "group" });
+      const tope = el("p", { class: "cargando", role: "status" });
       const repintar = () => {
         const sel = lista(r, c);
         const txt = r[c + "__txt"] || {};
+        const lleno = !!q.max_marcadas && sel.length >= q.max_marcadas;   // al llegar al máximo se bloquean las demás
+        if (q.max_marcadas) tope.textContent = `${sel.length} de ${q.max_marcadas} opciones elegidas.` + (lleno ? " Para cambiar, desmarque una." : "");
         caja.replaceChildren(...ops.filter((o) => !filtro || norm(o.etiqueta).includes(filtro) || o.codigo === filtro).flatMap((o) => {
           const marcada = sel.includes(o.codigo);
-          const input = el("input", { type: tipo === "unica" ? "radio" : "checkbox", name: c, checked: marcada });
+          const input = el("input", { type: tipo === "unica" ? "radio" : "checkbox", name: c, checked: marcada, disabled: lleno && !marcada });
           input.addEventListener("change", () => { elegir(q, o, input.checked); repintar(); });
-          const fila = el("label", { class: "op" + (marcada ? " marcada" : "") + (o.no_leer ? " noleer" : "") },
+          const fila = el("label", { class: "op" + (marcada ? " marcada" : "") + (lleno && !marcada ? " bloqueada" : "") + (o.no_leer ? " noleer" : "") },
             input, el("span", { class: "cod", text: o.codigo, hidden: !!q.ocultar_codigos }), el("span", {}, o.etiqueta, o.no_leer ? el("span", { class: "tag", text: "NO LEER" }) : null));
           const extra = [];
           if (marcada && o.abre_texto) {
@@ -224,6 +234,7 @@
         b.addEventListener("input", () => { filtro = norm(b.value.trim()); repintar(); });
         cont.append(b);
       }
+      if (q.max_marcadas) cont.append(tope);
       cont.append(caja); repintar();
     } else if (tipo === "escala") {
       const e = q.escala; const cinco = !!e.etiquetas;
@@ -298,6 +309,7 @@
         if (!sel.length) return "Seleccione una opción para continuar.";
         if (q.min_marcadas && sel.length < q.min_marcadas && !sel.some((x) => (q.opciones || []).some((o) => o.exclusiva && o.codigo === x)))
           return `Seleccione al menos ${q.min_marcadas} opciones.`;
+        if (q.max_marcadas && sel.length > q.max_marcadas) return `Elija solo ${q.max_marcadas} opciones.`;
         for (const o of q.opciones || []) if (o.abre_texto && sel.includes(o.codigo) && !((r[c + "__txt"] || {})[o.codigo] || "").trim())
           return `Complete: «${o.abre_texto}» (${o.etiqueta}).`;
         return null;

@@ -3,7 +3,7 @@
  ["P1, P2, P3, P4", "«Agradezca y termine» → estado «filtrada» (separado de «rechazo»).", "Para ver en el avance cuántos no califican vs. cuántos no aceptan."],
  ["P3", "Ninguno es excluyente y termina. Otro pide especificar. Bancos en orden aleatorio.", "Word: «rotar opciones»."],
  ["P4", "Solo muestra los bancos marcados en P3 (+ «Otro banco» si marcó Otro). Si solo marcó uno, se autocompleta. Bancos 8–15 u Otro → filtrada. Sin opción «Ninguno».", "Quien posee productos siempre tiene un banco principal; Ninguno ya se filtra en P3."],
- ["P5", "NO LEER, orden aleatorio, mínimo 3 opciones.", "Word: «seleccionar al menos 3, no menos»."],
+ ["P5", "NO LEER, orden aleatorio, máximo 2 opciones.", "Word: «seleccionar al menos 3, no menos». Cambiado por Mateo, 2026-12-23."],
  ["I1", "La tabla se divide en 9 pantallas (I1_1 a I1_9), una por frase. Opciones: los 7 bancos resaltados (en orden aleatorio) + Otro (especificar) + Ninguno + No sé. Las frases van en el orden del Word.", "Una pregunta por pantalla en tablet. El Word dice M1–M4; se usaron las 7 marcas resaltadas de P4."],
  ["P6, P15–P18, P33", "NPS de 1 a 10 como en el Word. Seguimiento según la nota: _1 (1–6) por qué no recomendaría, _2 (7–8) qué tendría que hacer, _3 (9–10) por qué recomendaría. 1 respuesta obligatoria + 2 «¿Algo más?».", "Word: insistir 2 veces más."],
  ["P8", "Se divide en P8_1 a P8_6 (un atributo por pantalla), 1–5 + No aplica (código 99).", "Una pregunta por pantalla."],

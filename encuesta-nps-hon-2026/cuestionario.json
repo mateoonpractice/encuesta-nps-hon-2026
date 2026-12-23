@@ -1,6 +1,6 @@
 {
  "estudio": "NPS Competitivo Banco Cuscatlán Honduras 2026",
- "version": "2026-12-20.2",
+ "version": "2026-12-23.1",
  "zona_horaria": "America/Tegucigalpa",
  "cierre": "¡Muchas gracias por su tiempo y su opinión!",
  "listas": {
@@ -337,8 +337,8 @@
     }
    },
    "rotar": true,
-   "min_marcadas": 3,
-   "instruccion": "Encuestador: NO leer opciones. RM, seleccionar al menos 3.",
+   "max_marcadas": 2,
+   "instruccion": "Encuestador: NO leer opciones. RM, elegir solo dos opciones.",
    "opciones": [
     {
      "codigo": "1",

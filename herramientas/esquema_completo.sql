@@ -1,6 +1,6 @@
 -- Convive con la encuesta CX Bancos en el mismo proyecto Supabase: todo lleva prefijo nps_.
 -- Encuesta NPS Competitivo Banco Cuscatlán HON 2026: esquema completo, seguridad y RPCs (plantilla CX Bancos 2026 + estado filtrada,
--- tipo numero, min_marcadas, validacion de texto y control de opciones_desde / ocultar_marcadas_en en servidor).
+-- tipo numero, min_marcadas, max_marcadas, validacion de texto y control de opciones_desde / ocultar_marcadas_en en servidor).
 create extension if not exists pgcrypto with schema extensions;
 create schema if not exists privado;
 
@@ -117,6 +117,7 @@ begin
            and not exists (select 1 from jsonb_array_elements(coalesce(q->'opciones','[]')) o2 where (o2->>'exclusiva')::boolean and o2->>'codigo' = any(arr)) then
           raise exception 'faltan_opciones: %', cod;
         end if;
+        if q ? 'max_marcadas' and cardinality(arr) > (q->>'max_marcadas')::int then raise exception 'sobran_opciones: %', cod; end if;
         if cardinality(arr) <> (select count(distinct x) from unnest(arr) x)
            or not (arr <@ ops)
            or (cardinality(arr) > 1 and exists (select 1 from jsonb_array_elements(coalesce(q->'opciones','[]')) o2
@@ -211,7 +212,7 @@ begin
   select * into v_prev from public.nps_entrevistas where id = v_id;
   if found then
     if v_prev.estado in ('completa','rechazo','filtrada') then return v_prev.estado; end if;
-    update public.nps_entrevistas set estado = v_estado, respuestas = p_e->'respuestas',
+    update public.nps_entrevistas set version = p_e->>'version', estado = v_estado, respuestas = p_e->'respuestas',
            fin = (p_e->>'fin')::timestamptz, actualizado_en = now()
      where id = v_id;
   else
